@@ -281,6 +281,8 @@ spec:
   version: 7.0.2
 # Current observed status of the Database.
 status:
+  # The observed Helm chart version used for the database.
+  chartVersion: string
   # Components holds information about the observed status of the Database
   # components
   components:
