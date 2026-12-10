@@ -578,7 +578,7 @@ _Appears in:_
 
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
-| `frequency` _string_ | The backup execution frequency. Allowable values:<br />  - Cron expression, e.g. `0 7 * * *`<br />  - Predefined labels, e.g. `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly` |  |  |
+| `frequency` _string_ | The backup execution frequency. Allowable values:<br />  - Cron expression, e.g. `0 7 * * *`<br />  - Predefined labels, e.g. `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`<br />The backup interval must be at least 5 minutes. |  |  |
 | `selector` _[LabelSelector](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.31/#labelselector-v1-meta)_ | A label query over resources for which the backup policy is applied. It<br />must match the resource labels. More info:<br />https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors |  |  |
 | `retention` _[BackupRetention](#backupretention)_ | The number of retained artifacts for different frequencies. The number of<br />retained artifacts can only be specified for frequencies of the same or<br />lower granularity than the policy frequency. For example, if the policy<br />frequency is `@daily`, then retention can have values for `daily`,<br />`weekly`, `monthly` and `yearly`, but not for `hourly`. If the policy<br />frequency is `hourly`, then all retention values are allowed. If backup<br />retention is not defined, backups scheduled from this backup policy won't<br />be deleted automatically. |  |  |
 | `suspended` _boolean_ | Suspended disables the backup policy temporary so that no backups are<br />scheduled from it. |  |  |
