@@ -30,6 +30,7 @@ spec:
   # The backup execution frequency. Allowable values:
   # - Cron expression, e.g. `0 7 * * *`
   # - Predefined labels, e.g. `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`
+  # The backup interval must be at least 5 minutes.
   frequency: string
 ```
 
@@ -59,6 +60,7 @@ spec:
   # The backup execution frequency. Allowable values:
   # - Cron expression, e.g. `0 7 * * *`
   # - Predefined labels, e.g. `@hourly`, `@daily`, `@weekly`, `@monthly`, `@yearly`
+  # The backup interval must be at least 5 minutes.
   frequency: string
   # The backup plugin name managing this backup policy. Empty value means
   # that backups from this policy will be executed by the default backup
